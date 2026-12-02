@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Urban Mode | Moda masculina</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <header class="encabezado">
+        <a class="logo" href="#">URBAN MODE.</a>
+        <nav><a href="#">Inicio</a> <a href="#tienda">Tienda</a></nav>
+        <button id="btnCarrito">Carrito <span id="contadorCarrito">0</span></button>
+    </header>
+    <section class="banner">
+        <div class="banner-contenido">
+            <p>NUEVA COLECCIÓN</p>
+            <h1>ESTILO SIN LÍMITES</h1>
+            <p>Descubre una nueva forma de vestir.</p>
+            <a class="btn-principal" href="#tienda">Ver colección</a>
+        </div>
+    </section>
+    <main id="tienda" class="contenedor">
+        <h2>Encuentra tu estilo</h2>
+        <section class="filtros">
+            <input id="buscador" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+            <select id="categoria" aria-label="Categoría">
+                <option value="todos">Todas las categorías</option>
+                <option>Polos</option>
+                <option>Camisas</option>
+                <option>Pantalones</option>
+                <option>Casacas</option>
+                <option>Poleras</option>
+                <option>Accesorios</option>
+            </select>
+            <select id="ordenar" aria-label="Ordenar productos">
+                <option value="original">Ordenar productos</option>
+                <option value="precio-asc">Precio: menor a mayor</option>
+                <option value="precio-desc">Precio: mayor a menor</option>
+                <option value="nombre-asc">Nombre: A - Z</option>
+            </select>
+            <select id="filtroFavoritos" aria-label="Filtrar favoritos">
+                <option value="todos">Todos los productos</option>
+                <option value="favoritos">Mis favoritos</option>
+            </select>
+        </section>
+        <p id="resultadoBusqueda" aria-live="polite"></p>
+        <section id="listaProductos" class="grid-productos"></section>
+    </main>
+    <div id="overlay" class="overlay"></div>
+    <aside id="panelCarrito" class="panel-carrito" inert aria-label="Carrito de compras">
+        <div class="carrito-encabezado">
+            <h2>Mi carrito</h2><button id="cerrarCarrito">Cerrar</button>
+        </div>
+        <div id="itemsCarrito"></div>
+        <div class="carrito-resumen">
+            <div class="cupon">
+                <label for="codigoCupon">Código de descuento</label>
+                <div class="cupon-controles">
+                    <input id="codigoCupon" type="text" placeholder="Ingresa tu cupón" autocomplete="off">
+                    <button id="btnCupon" type="button">Aplicar</button>
+                </div>
+                <small id="mensajeCupon" aria-live="polite">Usa URBAN10 para obtener 10% de descuento.</small>
+            </div>
+            <p class="resumen-linea">Subtotal: <span id="subtotalCarrito">S/ 0.00</span></p>
+            <p class="resumen-linea">Envío: <span id="envioCarrito">S/ 0.00</span></p>
+            <p class="resumen-linea">Descuento: <span id="descuentoCarrito">S/ 0.00</span></p>
+            <p class="aviso-envio" id="avisoEnvio">Envío gratis en compras desde S/ 200.</p>
+            <h3>Total: <span id="totalCarrito">S/ 0.00</span></h3>
+            <button id="btnComprar">Finalizar compra</button>
+            <button id="btnVaciar">Vaciar carrito</button>
+        </div>
+    </aside>
+    <div id="notificacion" class="notificacion" role="status"></div>
+    <footer>URBAN MODE | Proyecto académico de Diseño Web</footer>
+    <script src="js/productos.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
